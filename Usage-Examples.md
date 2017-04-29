@@ -122,6 +122,8 @@ fmt.Printf("The tombstone document has revision %s\n", newRev)
 
 # Fetching a document
 
+When fetching a document, the document will be unmarshaled from JSON into your structure by the `row.Scan` method.
+
 ```go
 row, err := db.Get(context.TODO(), "cow")
 if err != nil {
