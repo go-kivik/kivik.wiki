@@ -42,5 +42,48 @@ type Animal struct {
 
 cow := Animal{ID: "cow", Feet: 4, Greeting: "moo"}
 rev, err := db.Put(context.TODO(), "cow", cow)
+if err != nil {
+    panic(err)
+}
 cow.Rev = rev
+```
+
+# Updating a document
+
+Updating a document is the same as storing one, except that the `_rev` parameter must match that stored on the server.
+
+```go
+cow.Rev = rev // Must be set
+cow.Greeting = "Moo!"
+newRev, err := db.Put(context.TODO(), "cow", cow)
+if err != nil {
+    panic(err)
+}
+cow.Rev = newRev
+```
+
+# Deleting a document
+
+As with updating a document, deletion depends on the proper `_rev` parameter.
+
+```go
+newRev, err := db.Delete(context.TODO(), "cow", "2-9c65296036141e575d32ba9c034dd3ee")
+if err != nil {
+    panic(err)
+}
+fmt.Printf("The tombstone document has revision %s\n", newRev)
+```
+
+# Fetching a document
+
+```go
+row, err := db.Get(context.TODO(), "cow")
+if err != nil {
+    panic(err)
+}
+var cow Animal
+if err = row.Scan(&cow); err != nil {
+    panic(err)
+}
+fmt.Printf("The cow says '%s'\n", cow.Greeting)
 ```
