@@ -62,6 +62,34 @@ For example:
 client, err := kivik.New(context.TODO(), "couch", "http://localhost:5984/")
 ```
 
+# Error handling
+
+Kivik returns errors which conform to the `statusCoder` interface. This interface is not exported by the package, but is part of the stable public API.
+
+```go
+type statusCoder interface {
+    StatusCode() int
+}
+```
+
+This allows access to Kivik-generated errors which embed the HTTP status code returned by the server (or in some cases, where an HTTP request wasn't actually made, the equivalent meaning).  Access to this status code is possible via the `StatusCode()` method:
+
+```go
+row, err := db.Get(context.TODO(), "my_doc_id")
+switch kivik.StatusCode(err) {
+case kivik.StatusNotFound:
+    return
+case kivik.StatusUnauthorized:
+    panic("Authentication required")
+case kivik.StatusForbidden:
+    panic("You are not authorized")
+default:
+    return err
+}
+```
+
+Driver authors are expected to return errors that conform to the `statusCoder` interface. Any error that does not conform to this interface will be assumed to represent a `kivik.StatusInternalServerError` status code.
+
 # Connecting to a database
 
 `New` is used to create a database handle:
