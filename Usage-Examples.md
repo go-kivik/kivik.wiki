@@ -90,3 +90,46 @@ if err = row.Scan(&cow); err != nil {
 }
 fmt.Printf("The cow says '%s'\n", cow.Greeting)
 ```
+
+# Design documents
+
+Design documents are treated identically to normal documents by Kivik, the only difference being the document ID.
+
+- Create/update design documents [the same as normal documents](https://github.com/flimzy/kivik/wiki/Usage-Examples#storing-a-single-document)
+- Delete a design document [the same as normal](https://github.com/flimzy/kivik/wiki/Usage-Examples#deleting-a-document) (although you may wish to [clean up views](https://godoc.org/github.com/flimzy/kivik#DB.ViewCleanup) after).
+
+# Create or update a View
+
+Store your document [normally](https://github.com/flimzy/kivik/wiki/Usage-Examples#storing-a-single-document), formatted with your views (or other functions).  Example:
+
+    db.Put(context.TODO(), "_design/foo", map[string]interface{}{
+        "_id": "_design/foo",
+       "views": map[string]interface{}{
+            "foo_view": map[string]interface{}{
+                "view": "function(doc) { ... }",
+            },
+        },
+    })
+
+# Query a view
+
+    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar")
+    if err != nil {
+        panic(err)
+    }
+    for rows.Next() {
+        var doc interface{}
+        if err := rows.ScanDoc(&doc); err != nil {
+            panic(err)
+        }
+        /* do something with doc */
+    }
+    if rows.Err() != nil {
+        panic(rows.Err())
+    }
+
+# Map/Reduce
+
+Use the [Query](https://godoc.org/github.com/flimzy/kivik#DB.Query) method with the appropriate options. See [Query a view]() for a more complete example:
+
+        rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", map[string]interface{}{"group": true})
