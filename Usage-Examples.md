@@ -132,4 +132,4 @@ Store your document [normally](https://github.com/flimzy/kivik/wiki/Usage-Exampl
 
 Use the [Query](https://godoc.org/github.com/flimzy/kivik#DB.Query) method with the appropriate options. See [Query a view](https://github.com/flimzy/kivik/wiki/Usage-Examples#query-a-view) for a more complete example:
 
-        rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", map[string]interface{}{"group": true})
+    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", map[string]interface{}{"group": true})
