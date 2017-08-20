@@ -8,5 +8,6 @@ Official drivers for Kivik include:
 
  - **CouchDB** [github.com/flimzy/kivik/driver/couchdb](https://godoc.org/github.com/flimzy/kivik/driver/couchdb)
  - **PouchDB** [github.com/go-kivik/pouchdb](https://godoc.org/github.com/go-kivik/pouchdb) (Requires [GopherJS](http://gopherjs.org))
+ - **MemoryDB** [github.com/go-kivik/memorydb](https://godoc.org/github.com/go-kivik/memorydb) Memory-only storage, for testing. (Under development)
 
 Other drivers under development.
