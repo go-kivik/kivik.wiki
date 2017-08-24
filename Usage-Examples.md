@@ -22,12 +22,20 @@ import (
 `New` is used to create a database handle:
 
 ```go
-client, err := kivik.New(context.TODO(), driver, dataSourceName
+client, err := kivik.New(context.TODO(), driver, dataSourceName)
 ```
 
 Where `driver` specifies a database driver, and `dataSourceName` specifies database-specific connection information, such as a URL.
 
 Note that open may or may not verify the existence of the database, permissions, etc. Depending on the driver, such checks may be deferred until a request is made.
+
+## Authentication
+
+Different drivers may support different authentication methods. The CouchDB driver (and the PouchDB driver for remote connections) supports auth credentials in the data source URL:
+
+```go
+client, err := kivik.New(context.GODO(), "couch", "http://admin:abc123@localhost/")
+```
 
 # Storing a single document
 
