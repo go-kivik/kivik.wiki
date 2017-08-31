@@ -37,6 +37,20 @@ Different drivers may support different authentication methods. The CouchDB driv
 client, err := kivik.New(context.GODO(), "couch", "http://admin:abc123@localhost/")
 ```
 
+# User management
+
+By default, users in CouchDB are stored as [user documents](http://docs.couchdb.org/en/2.1.0/intro/security.html?highlight=user%20documents#users-documents) in the `_users` database. This means user management is just a matter of manipulating these documents as usual.  For example, to create a new user:
+
+```go
+usersDB, _ := client.DB(context.TODO(), "_users") // Connect to the _users database
+user := map[string]interface{}{
+		"_id":      kivik.UserPrefix + "username",
+		"type":     "user",
+		"password": "abc123",
+	}
+rev, _ := usersDB.Put(context.TODO(), kivik.UserPrefix+"username", user)
+```
+
 # Storing a single document
 
 Storing a document is done with `Put` or `Create` which correspond to [`PUT /{db}/{doc}`](http://docs.couchdb.org/en/2.0.0/api/database/common.html#put--db), [`POST /{db}`](http://docs.couchdb.org/en/2.0.0/api/database/common.html#post--db) respectively.  In most cases, you should use `Put`:
