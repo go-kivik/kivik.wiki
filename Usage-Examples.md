@@ -13,7 +13,7 @@ The documentation below assumes a driver has been imported as so:
 ```go
 import (
     "github.com/flimzy/kivik"
-    _ "github.com/flimzy/kivik/driver/couchdb" // The CouchDB driver
+    _ "github.com/go-kivik/couchdb" // The CouchDB driver
 )
 ```
 
