@@ -135,7 +135,10 @@ Store your document [normally](https://github.com/flimzy/kivik/wiki/Usage-Exampl
 
 # Query a view
 
-    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar")
+    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", kivik.Options{
+        "startkey": `"foo"`,                           // Quotes are necessary so the
+        "endkey":   `"foo` + kivik.EndKeySuffix + `"`, // key is a valid JSON object
+    })
     if err != nil {
         panic(err)
     }
