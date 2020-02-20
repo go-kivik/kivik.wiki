@@ -75,4 +75,4 @@ default:
 }
 ```
 
-Driver authors are expected to return errors that conform to the `statusCoder` interface. Any error that does not conform to this interface will be assumed to represent a `kivik.StatusInternalServerError` status code.
+Driver authors are expected to return errors that conform to the `statusCoder` interface. Any error that does not conform to this interface will be assumed to represent a `http.StatusInternalServerError` status code.
