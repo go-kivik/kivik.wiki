@@ -136,8 +136,47 @@ Store your document [normally](https://github.com/flimzy/kivik/wiki/Usage-Exampl
 # Query a view
 
     rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", kivik.Options{
-        "startkey": `"foo"`,                           // Quotes are necessary so the
-        "endkey":   `"foo` + kivik.EndKeySuffix + `"`, // key is a valid JSON object
+        "startkey": "foo",
+        "endkey":   "foo" + kivik.EndKeySuffix,
+    })
+    if err != nil {
+        panic(err)
+    }
+    for rows.Next() {
+        var doc interface{}
+        if err := rows.ScanDoc(&doc); err != nil {
+            panic(err)
+        }
+        /* do something with doc */
+    }
+    if rows.Err() != nil {
+        panic(rows.Err())
+    }
+
+# Query a view with compound keys
+
+    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", kivik.Options{
+        "startkey": []string{"foo", "bar"},
+        "endkey":   []string{"foo", "bar" + kivik.EndKeySuffix},
+    })
+    if err != nil {
+        panic(err)
+    }
+    for rows.Next() {
+        var doc interface{}
+        if err := rows.ScanDoc(&doc); err != nil {
+            panic(err)
+        }
+        /* do something with doc */
+    }
+    if rows.Err() != nil {
+        panic(rows.Err())
+    }
+
+# Query a view literal JSON keys
+
+    rows, err := db.Query(context.TODO(), "_design/foo", "_view/bar", kivik.Options{
+        "startkey": json.RawMessage(`{"foo":true}`),
     })
     if err != nil {
         panic(err)
